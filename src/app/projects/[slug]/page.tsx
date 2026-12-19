@@ -88,9 +88,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <h1 className="text-[20px] sm:text-[24px] font-bold text-zinc-800 dark:text-zinc-100 tracking-tight leading-none mb-0.5 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)]">
                 {project.title}
               </h1>
-              <p className="text-[12px] text-zinc-500 dark:text-zinc-400 font-medium">
-                Projects/{project.title}
-              </p>
             </div>
           </div>
 
@@ -134,7 +131,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               preload
               sizes="(min-width: 768px) 40vw, 100vw"
               quality={75}
-              className="object-cover"
+              className={project.live.includes("play.google.com") ? "bg-[#241819] object-contain" : "object-cover"}
             />
           ) : (
             <div
@@ -213,7 +210,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {/* Tech Stack */}
         <div>
-          <h2 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-50 tracking-tight mb-4">Stack used</h2>
+          <h2 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-50 tracking-tight mb-4">Tools I used</h2>
           <div className="flex flex-wrap gap-2">
             {project.tech.map((t: TechItem, i: number) => {
               const isKey = typeof t === "string";

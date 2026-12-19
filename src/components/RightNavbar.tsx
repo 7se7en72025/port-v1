@@ -4,11 +4,29 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-export function RightNavbar() {
+type IndexLink = { name: string; href: string };
+
+const developerLinks: readonly IndexLink[] = [
+  { name: "Highlights", href: "#highlights" },
+  { name: "Open Source", href: "#opensource" },
+  { name: "Experience", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
+];
+
+export function RightNavbar({
+  path = "/developer",
+  links = developerLinks,
+}: {
+  path?: string;
+  links?: readonly IndexLink[];
+} = {}) {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
+    if (pathname !== path) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -20,25 +38,15 @@ export function RightNavbar() {
       { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 }
     );
 
-    const sections = ["highlights", "experience", "projects", "opensource", "skills"];
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
+    links.forEach(({ href }) => {
+      const element = document.getElementById(href.slice(1));
       if (element) observer.observe(element);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [links, path, pathname]);
 
-  const links = [
-    { name: "Highlights", href: "#highlights" },
-    { name: "Open Source", href: "#opensource" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Skills", href: "#skills" },
-  ];
-
-  // Only render on the homepage where the #hash sections exist
-  if (pathname !== "/") return null;
+  if (pathname !== path) return null;
 
   return (
     <div
@@ -48,7 +56,7 @@ export function RightNavbar() {
       {/* Sits in the right gutter, just outside the framed content column.
           Tracks --frame-gutter so it can't overlap the content when the
           gutter narrows on wide screens. */}
-      <nav className="absolute top-[calc(22vh_+_112px)] left-[calc(100%_-_var(--frame-gutter)_+_32px)] pointer-events-auto flex flex-col gap-4 mt-2">
+      <nav aria-label="Page index" style={{ top: "var(--portfolio-index-top, calc(22vh + 112px))" }} className="absolute left-[calc(100%_-_var(--frame-gutter)_+_32px)] pointer-events-auto flex flex-col gap-4 mt-2">
         <h3 className="text-[10px] font-bold tracking-[0.2em] text-zinc-500 dark:text-zinc-500 uppercase">
           Index
         </h3>

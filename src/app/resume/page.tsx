@@ -10,8 +10,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { hasResume, siteConfig } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
-  title: `Resume | ${siteConfig.name}`,
-  description: `Resume of ${siteConfig.name}, full-stack developer and open-source contributor.`,
+  title: `CV | ${siteConfig.name}`,
+  description: `CV of ${siteConfig.name}, LLVM and Kyverno contributor at BITS Pilani.`,
 };
 
 export default function ResumePage() {
@@ -92,7 +92,7 @@ export default function ResumePage() {
             </Link>
             <div className="flex min-w-0 flex-col justify-center">
               <h1 className="truncate text-[20px] font-bold leading-none text-zinc-800 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:text-zinc-100 dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)] sm:text-[24px]">
-                Resume
+                CV
               </h1>
               <p className="mt-1 truncate text-[12px] text-zinc-500 dark:text-zinc-400">
                 {siteConfig.name}
@@ -115,7 +115,7 @@ export default function ResumePage() {
             </span>
             <div className="min-w-0">
               <p className="truncate text-[13px] font-semibold text-zinc-800 dark:text-zinc-200">
-                {siteConfig.name} Resume
+                {siteConfig.name}’s CV
               </p>
               <p className="text-[11px] text-zinc-400 dark:text-zinc-600">
                 PDF document
@@ -129,7 +129,7 @@ export default function ResumePage() {
                 href={siteConfig.resume.pdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open resume in a new tab"
+                aria-label="Open CV in a new tab"
                 title="Open in new tab"
                 className="flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/10 bg-zinc-50 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-white/10 dark:bg-[#0a0a0a] dark:text-zinc-400 dark:hover:bg-[#121214] dark:hover:text-zinc-100"
               >
@@ -138,8 +138,8 @@ export default function ResumePage() {
               <a
                 href={siteConfig.resume.pdf}
                 download
-                aria-label="Download resume"
-                title="Download resume"
+                aria-label="Download CV"
+                title="Download CV"
               >
                 <SoftPillButton
                   as="span"
@@ -160,7 +160,7 @@ export default function ResumePage() {
           {siteConfig.resume.image ? (
             <Image
               src={siteConfig.resume.image}
-              alt={`${siteConfig.name} resume`}
+              alt={`${siteConfig.name}’s CV`}
               fill
               preload
               sizes="(min-width: 768px) 40vw, 100vw"
@@ -170,7 +170,7 @@ export default function ResumePage() {
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-zinc-400 dark:text-zinc-600">
               <FileText className="h-6 w-6" />
-              <p className="text-[12px]">Resume coming soon</p>
+              <p className="text-[12px]">CV coming soon</p>
             </div>
           )}
         </div>

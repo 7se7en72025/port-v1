@@ -127,7 +127,7 @@ export default function ContactPage() {
                 Contact
               </h1>
               <p className="text-[12px] text-zinc-500 dark:text-zinc-400">
-                Open for meaningful work.
+                You can write to me here or email me directly.
               </p>
             </div>
           </div>
@@ -147,55 +147,57 @@ export default function ContactPage() {
           {/* FormSubmit Configuration */}
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_subject" value="New Submission from Portfolio" />
+          <input type="hidden" name="_subject" value="Message from the portfolio website" />
           <input type="text" name="_honey" style={{ display: "none" }} />
 
           <div className="space-y-2">
-            <label className="text-[11px] font-bold tracking-[0.15em] text-zinc-400 dark:text-zinc-600 uppercase ml-4">
-              Full Name
+            <label htmlFor="contact-name" className="text-[11px] font-bold tracking-[0.15em] text-zinc-400 dark:text-zinc-600 uppercase ml-4">
+              Full name
             </label>
             <input
               required
+              id="contact-name"
               name="name"
               value={formData.name}
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
               }
-              placeholder="Tyler Durden"
               className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-300 dark:placeholder:text-zinc-700"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-[11px] font-bold tracking-[0.15em] text-zinc-400 dark:text-zinc-600 uppercase ml-4">
-              Email Address
+            <label htmlFor="contact-email" className="text-[11px] font-bold tracking-[0.15em] text-zinc-400 dark:text-zinc-600 uppercase ml-4">
+              Email address
             </label>
             <input
               required
               type="email"
+              id="contact-email"
               name="email"
               value={formData.email}
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
               }
-              placeholder="tyler@projectmayhem.com"
+              placeholder="name@example.com"
               className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-300 dark:placeholder:text-zinc-700"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-[11px] font-bold tracking-[0.15em] text-zinc-400 dark:text-zinc-600 uppercase ml-4">
+            <label htmlFor="contact-message" className="text-[11px] font-bold tracking-[0.15em] text-zinc-400 dark:text-zinc-600 uppercase ml-4">
               Message
             </label>
             <textarea
               required
+              id="contact-message"
               name="message"
               rows={4}
               value={formData.message}
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
               }
-              placeholder="You're crazy good, never change."
+              placeholder="What would you like to discuss?"
               className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-300 dark:placeholder:text-zinc-700 resize-none"
             />
           </div>
@@ -224,7 +226,7 @@ export default function ContactPage() {
         {/* Footer - Socials + Displacement Text */}
         <div className="pt-2 -mt-4 pb-5 px-4 flex flex-col md:flex-row md:items-center justify-between gap-8 overflow-hidden">
           <div className="flex-shrink-0">
-            <p className="text-[14px] text-zinc-500 mb-2">Find me on my <span className="font-medium text-zinc-800 dark:text-zinc-200">socials</span></p>
+            <p className="text-[14px] text-zinc-500 mb-2">Other ways to reach me</p>
             <div className="flex flex-wrap gap-1.5">
               {[
                 { name: 'GitHub', href: siteConfig.socials.github, icon: <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" strokeWidth="2" fill="none" /> },

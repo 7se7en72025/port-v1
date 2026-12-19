@@ -6,14 +6,15 @@ import Image from "next/image";
 import { experiences } from "@/data/experienceData";
 
 
-export function ExperienceList() {
+export function ExperienceList({ limit }: { limit?: number }) {
+  const visible = experiences.slice(0, limit);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
     <div className="block">
-      {experiences.map((item, idx) => {
+      {visible.map((item, idx) => {
         const isOpen = openIdx === idx;
-        const isLast = idx === experiences.length - 1;
+        const isLast = idx === visible.length - 1;
 
         return (
           <div key={idx} className="group relative">

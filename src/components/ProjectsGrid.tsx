@@ -44,6 +44,7 @@ export const ProjectCard = ({
 
   const imageSrc = resolvedTheme === "light" && project.lightModeSrc ? project.lightModeSrc : project.src;
 
+  const isFestivalApp = project.live.includes("play.google.com");
   const status = project.status ?? "live";
   const isNotStarted = status === "not-started";
   const isBuilding = status === "building";
@@ -166,7 +167,7 @@ export const ProjectCard = ({
                 preload={isPriority}
                 sizes="(min-width: 768px) 17vw, calc(100vw - 2rem)"
                 quality={70}
-                className="size-full object-cover"
+                className={isFestivalApp ? "size-full bg-[#241819] object-contain" : "size-full object-cover"}
               />
             ) : (
               <div

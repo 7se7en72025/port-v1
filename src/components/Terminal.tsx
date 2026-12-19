@@ -20,32 +20,20 @@ const HELP_TEXT = `Available commands:
   sm revert     - Disable all effects`;
 
 const ABOUT_TEXT = `NSA Raiyyan. BITS Pilani.
-Full-stack Developer / Designer.
-Kubernetes tooling, education software, and a
-placement platform for my campus.`;
+I contribute to LLVM and Kyverno.
+I also build developer tools and design apps.`;
 
-const ABOUT_VERBOSE_TEXT = `I started building things because I was tired of
-watching good ideas die in pitch decks. Every
-project on this page exists because someone
-(including me) needed it to exist.
+const ABOUT_VERBOSE_TEXT = `In ClangIR I tracked down a missing function call.
+At -O0, dropping a branch hint also dropped a
+side effect. My test counted both calls after
+the fix. See llvm/llvm-project#250010.
 
-WonStepCareer exists because I watched capable
-batchmates get filtered out by branch and CGPA
-before a human read their resume.
+In Kyverno I worked on how controllers list
+resources when a policy belongs to one namespace.
+See kyverno/kyverno#18841.`;
 
-OpenDiff exists because reviewing PRs across 12
-repos manually was making me lose my mind.
-
-pikapika exists because I wanted to understand
-how languages work from the inside out.
-
-I don't build for the portfolio. I build because
-not building feels like wasting time.
-
-Also, I type at 120 WPM. Not relevant. Just flexing.`;
-
-const SKILLS_TEXT = `Go, Python, TypeScript, React, Next.js,
-Kubernetes, PostgreSQL, Flutter, Figma`;
+const SKILLS_TEXT = `C++, LLVM, Go, Kubernetes, Rust, Python,
+TypeScript, React, Next.js, PostgreSQL, Flutter, Figma`;
 
 const SOCIALS_TEXT = `GitHub  : github.com/7se7en72025
 Email   : f20241312a@pilani.bits-pilani.ac.in`;

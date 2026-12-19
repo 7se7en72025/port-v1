@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { siteConfig } from "@/data/siteConfig";
 
 export function CurrentDate() {
   const [date, setDate] = useState<Date | null>(null);
@@ -19,10 +20,12 @@ export function CurrentDate() {
     );
   }
 
-  const dayName = date.toLocaleDateString("en-US", { weekday: "long" });
-  const day = date.getDate().toString().padStart(2, "0");
-  const month = date.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-  const year = date.getFullYear();
+  const dayName = date.toLocaleDateString(siteConfig.locale, { weekday: "long" });
+  const displayDate = date.toLocaleDateString(siteConfig.locale, {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 
   return (
     <div className="flex flex-col">
@@ -30,7 +33,7 @@ export function CurrentDate() {
         {dayName}
       </div>
       <div className="text-[8px] font-mono text-zinc-400 dark:text-zinc-500 tracking-[0.2em] uppercase mt-0.5">
-        {day} {month} {year}
+        {displayDate}
       </div>
     </div>
   );

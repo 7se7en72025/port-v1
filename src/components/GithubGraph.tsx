@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { siteConfig } from "@/data/siteConfig";
 
 interface ContributionDay {
   contributionCount: number;
@@ -153,7 +154,7 @@ export function GithubGraph() {
   };
 
   const formatDate = (date: string) => {
-    return new Intl.DateTimeFormat("en", {
+    return new Intl.DateTimeFormat(siteConfig.locale, {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -175,13 +176,15 @@ export function GithubGraph() {
     });
   };
 
+  if (!loading && weeks.length === 0) return null;
+
   const defaultMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const displayMonths = months.length > 0 ? months.map(m => m.name.substring(0, 3)) : defaultMonths;
   const graphWeeks = weeks.length > 0 ? weeks : emptyWeeks;
   const graphStatus =
     loading && totalContributions === 0
       ? "Loading GitHub contribution activity"
-      : `${totalContributions} GitHub activities in the last year`;
+      : `${totalContributions.toLocaleString(siteConfig.locale)} GitHub activities in the last year`;
   const dashedLineMask = {
     maskImage: "repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)",
     WebkitMaskImage: "repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)",
@@ -262,7 +265,7 @@ export function GithubGraph() {
                           <div
                             key={day.date}
                             aria-hidden="true"
-                            aria-label={`${day.contributionCount} contributions on ${formatDate(day.date)}`}
+                            aria-label={`${day.contributionCount.toLocaleString(siteConfig.locale)} contributions on ${formatDate(day.date)}`}
                             className={`aspect-square w-full rounded-[2px] opacity-80 outline-none transition-[opacity,transform] hover:scale-125 hover:opacity-100 dark:opacity-70 dark:hover:opacity-100 ${color.cell}`}
                             onMouseEnter={(event) => showTooltip(day, event)}
                             onMouseLeave={() => setTooltip(null)}
@@ -300,7 +303,7 @@ export function GithubGraph() {
             className="pointer-events-none fixed z-[100] -translate-x-1/2 -translate-y-[calc(100%+8px)] rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 shadow-lg shadow-zinc-950/10 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-200 dark:shadow-black/40"
             style={{ left: tooltip.x, top: tooltip.y }}
           >
-            {tooltip.count} contributions on {tooltip.date}
+            {tooltip.count.toLocaleString(siteConfig.locale)} contributions on {tooltip.date}
           </div>
         )}
       </div>

@@ -14,6 +14,7 @@ import { CurrentTime } from "@/components/CurrentTime";
 import { FooterBackground } from "@/components/FooterBackground";
 import { RightNavbar } from "@/components/RightNavbar";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { siteConfig } from "@/data/siteConfig";
 import {
   BlogBlock,
   blogPosts,
@@ -63,6 +64,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.description,
       type: "article",
+      locale: siteConfig.locale.replace("-", "_"),
     },
   };
 }
@@ -236,9 +238,9 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         <div className="flex w-full items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-5">
             <Link
-              href="/#blogs"
+              href="/developer"
               className="group flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-200/50 bg-zinc-100 text-zinc-400 transition-all hover:bg-zinc-200 hover:text-zinc-900 dark:border-zinc-800/50 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-              aria-label="Back to blogs"
+              aria-label="Back to developer portfolio"
             >
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             </Link>
@@ -246,9 +248,6 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               <h1 className="text-[20px] font-bold leading-none tracking-tight text-zinc-800 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:text-zinc-100 dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)] sm:text-[24px]">
                 Blog
               </h1>
-              <p className="mt-1 truncate text-[12px] font-medium text-zinc-500 dark:text-zinc-400">
-                Blogs/{post.slug}
-              </p>
             </div>
           </div>
 

@@ -7,6 +7,7 @@
  */
 export const siteConfig = {
   name: "NSA RAIYYAN",
+  locale: "en-IN",
 
   /**
    * Where the contact form posts, via formsubmit.co. Override with
@@ -21,9 +22,6 @@ export const siteConfig = {
 
   /** Cal.com link revealed by the "Book an intro call" flip button. */
   calBookingUrl: "",
-
-  /** WonStepCareer — the product behind the WSC Private Limited co-founder line. */
-  wscUrl: "https://wonstepcareer.com",
 
   resume: {
     /** Downloadable PDF. Drop the file in /public and point here. */

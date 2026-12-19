@@ -25,11 +25,11 @@ const socialProfiles: Record<string, SocialProfile> = {
     name: "NSA RAIYYAN",
     handle: "7se7en72025",
     avatar: "/avatar.jpg",
-    bio: "BITS Pilani • Developer / Designer",
+    bio: "BITS Pilani student contributing to LLVM and Kyverno",
     location: "India (UTC +05:30)",
     stats: [
-      { value: "23", label: "Repositories" },
-      { value: "8", label: "Followers" },
+      { value: "C++", label: "ClangIR" },
+      { value: "Go", label: "Kyverno" },
     ],
   },
 };

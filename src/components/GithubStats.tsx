@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatedCounter } from "./AnimatedCounter";
 
-const SEED = {
-  upstreamMerged: 42,
-  stars: 54,
-  reposContributed: 15,
-  contributions: 351,
+// Public GitHub merge search, excluding owned repositories, 16 Dec 2026.
+const snapshot = [
+  { value: 58, label: "Upstream PRs merged" },
+  { value: 10, label: "Upstream repos" },
+  { value: 7, label: "LLVM merges" },
+  { value: 6, label: "Kyverno merges" },
+];
+
+type Stats = {
+  upstreamMerged: number;
+  stars: number;
+  reposContributed: number;
+  contributions: number;
 };
 
 const STATS_QUERY = `query {
@@ -48,11 +55,11 @@ function getLevel(count: number): string {
 }
 
 export function GithubStats() {
-  const [stats, setStats] = useState(SEED);
+  const [stats, setStats] = useState<Stats | null>(null);
   const [heatmap, setHeatmap] = useState<ContributionDay[]>([]);
 
   useEffect(() => {
-    const cacheKey = "github_stats";
+    const cacheKey = "github_stats_v2";
 
     const fetchStats = async () => {
       const cached =
@@ -109,12 +116,12 @@ export function GithubStats() {
     fetchStats();
   }, []);
 
-  const items = [
+  const items = stats ? [
     { value: stats.upstreamMerged, label: "Merged Upstream" },
     { value: stats.stars, label: "Stars Earned" },
     { value: stats.reposContributed, label: "Repos Contributed" },
     { value: stats.contributions, label: "Contributions" },
-  ];
+  ] : snapshot;
 
   return (
     <div className="relative mt-6">
@@ -134,19 +141,28 @@ export function GithubStats() {
             className="relative min-w-0 px-3 py-2 after:absolute after:bottom-0 after:right-0 after:top-0 after:w-0 after:border-r after:border-black/30 after:[mask-image:repeating-linear-gradient(to_bottom,black_0,black_1px,transparent_1px,transparent_6px)] dark:after:border-white/[0.15] [&:nth-child(2n)]:after:hidden sm:[&:not(:last-child)]:after:block sm:[&:last-child]:after:hidden"
           >
             <p className="text-[20px] font-bold leading-none tabular-nums text-zinc-900 dark:text-zinc-100">
-              <AnimatedCounter target={item.value} duration={1800} />
+              {item.value}
             </p>
-            <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-600">
+            <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
               {item.label}
             </p>
           </div>
         ))}
       </div>
 
+      {!stats && (
+        <a
+          href="https://github.com/search?q=is%3Apr+author%3A7se7en72025+is%3Amerged+-user%3A7se7en72025&type=pullrequests"
+          className="block text-xs text-zinc-500 underline underline-offset-4 dark:text-zinc-400"
+        >
+          GitHub snapshot from <time dateTime="2026-12-16">16 Dec 2026</time>
+        </a>
+      )}
+
       {/* Mini heatmap — last12 weeks */}
       {heatmap.length > 0 && (
         <div className="flex items-center gap-[3px] px-3 pb-3 overflow-hidden">
-          {heatmap.map((day, i) => (
+          {heatmap.map((day) => (
             <div
               key={day.date}
               title={`${day.contributionCount} contributions on ${day.date}`}

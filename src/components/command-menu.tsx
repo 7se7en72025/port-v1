@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useTheme } from "next-themes"
+import { usePathname } from "next/navigation"
 import {
     LayoutDashboard,
     FileText,
@@ -32,6 +33,10 @@ import {
 export function CommandMenu() {
     const [open, setOpen] = React.useState(false)
     const { setTheme } = useTheme()
+    const pathname = usePathname()
+    const isDesigner = pathname === "/designer" || pathname.startsWith("/designer/")
+    const projectsHref = isDesigner ? "/designer#work" : "/developer#projects"
+    const designHref = isDesigner ? "/designer#workflow" : "/designer"
 
     const openExternal = React.useCallback((url: string) => {
         const opened = window.open(url, "_blank", "noopener,noreferrer")
@@ -76,19 +81,19 @@ export function CommandMenu() {
                 // Navigation
                 if (key === 'e') {
                     e.preventDefault()
-                    runCommand(() => window.location.hash = "#experience")
+                    runCommand(() => window.location.assign("/developer#experience"))
                 } else if (key === 'p') {
                     e.preventDefault()
-                    runCommand(() => window.location.hash = "#projects")
-                } else if (key === 'b') {
+                    runCommand(() => window.location.assign(projectsHref))
+                } else if (key === 'g') {
                     e.preventDefault()
-                    runCommand(() => window.location.hash = "#blogs")
+                    runCommand(() => window.location.assign(designHref))
                 } else if (key === 'o') {
                     e.preventDefault()
-                    runCommand(() => window.location.hash = "#opensource")
+                    runCommand(() => window.location.assign("/developer#opensource"))
                 } else if (key === 's') {
                     e.preventDefault()
-                    runCommand(() => window.location.hash = "#skills")
+                    runCommand(() => window.location.assign("/developer#skills"))
                 }
 
                 // General
@@ -116,11 +121,13 @@ export function CommandMenu() {
 
         document.addEventListener("keydown", down)
         return () => document.removeEventListener("keydown", down)
-    }, [open, openExternal, runCommand, setTheme])
+    }, [designHref, open, openExternal, projectsHref, runCommand, setTheme])
 
     return (
         <>
-            <button 
+            <button
+                type="button"
+                aria-label="Open navigation menu"
                 onClick={() => setOpen(true)}
                 className="relative group cursor-pointer transition-all duration-300 active:scale-95"
             >
@@ -140,38 +147,38 @@ export function CommandMenu() {
                         <LayoutDashboard className="w-5 h-5" />
                     </div>
                     <div>
-                        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Navigation Menu</h3>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400">Quickly jump to sections or actions</p>
+                        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Quick links</h3>
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400">Jump to a page or switch themes</p>
                     </div>
                 </div>
 
-                <CommandInput placeholder="Search for actions..." className="border-none focus:ring-0" />
+                <CommandInput placeholder="Search pages and actions" className="border-none focus:ring-0" />
 
                 <CommandList className="p-2">
                     <CommandEmpty>No results found.</CommandEmpty>
 
                     <CommandGroup heading="Sections">
-                        <CommandItem onSelect={() => runCommand(() => window.location.hash = "#experience")} className="rounded-lg py-3 cursor-pointer">
+                        <CommandItem onSelect={() => runCommand(() => window.location.assign("/developer#experience"))} className="rounded-lg py-3 cursor-pointer">
                             <Briefcase className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Experience</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + E</CommandShortcut>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => window.location.hash = "#projects")} className="rounded-lg py-3 cursor-pointer">
+                        <CommandItem onSelect={() => runCommand(() => window.location.assign(projectsHref))} className="rounded-lg py-3 cursor-pointer">
                             <Code className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>Projects</span>
+                            <span>{isDesigner ? "Design case studies" : "Projects"}</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + P</CommandShortcut>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => window.location.hash = "#blogs")} className="rounded-lg py-3 cursor-pointer">
+                        <CommandItem onSelect={() => runCommand(() => window.location.assign(designHref))} className="rounded-lg py-3 cursor-pointer">
                             <FileText className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>Blogs</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + B</CommandShortcut>
+                            <span>{isDesigner ? "Design workflow" : "Design portfolio"}</span>
+                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + G</CommandShortcut>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => window.location.hash = "#opensource")} className="rounded-lg py-3 cursor-pointer">
+                        <CommandItem onSelect={() => runCommand(() => window.location.assign("/developer#opensource"))} className="rounded-lg py-3 cursor-pointer">
                             <SiGithub className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Open Source</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + O</CommandShortcut>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => window.location.hash = "#skills")} className="rounded-lg py-3 cursor-pointer">
+                        <CommandItem onSelect={() => runCommand(() => window.location.assign("/developer#skills"))} className="rounded-lg py-3 cursor-pointer">
                             <BookOpen className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Skills</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + S</CommandShortcut>
@@ -185,7 +192,7 @@ export function CommandMenu() {
                             navigator.clipboard.writeText(window.location.href)
                         })} className="rounded-lg py-3 cursor-pointer">
                             <Copy className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>Copy Link</span>
+                            <span>Copy link</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + C</CommandShortcut>
                         </CommandItem>
                     </CommandGroup>
@@ -195,12 +202,12 @@ export function CommandMenu() {
                     <CommandGroup heading="Theme">
                         <CommandItem onSelect={() => runCommand(() => setTheme("light"))} className="rounded-lg py-3 cursor-pointer">
                             <Sun className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>Light Mode</span>
+                            <span>Light mode</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + T</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => setTheme("dark"))} className="rounded-lg py-3 cursor-pointer">
                             <Moon className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>Dark Mode</span>
+                            <span>Dark mode</span>
                             <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + D</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => setTheme("system"))} className="rounded-lg py-3 cursor-pointer">

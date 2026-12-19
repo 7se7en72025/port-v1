@@ -1,12 +1,22 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { BannerParticles } from "./BannerParticles";
 
 export function InteractiveBanner() {
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+  const [motion, setMotion] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const syncMotion = () => setMotion(query.matches);
+    syncMotion();
+    query.addEventListener("change", syncMotion);
+    return () => query.removeEventListener("change", syncMotion);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!ref.current) return;
@@ -21,13 +31,13 @@ export function InteractiveBanner() {
   return (
     <div
       ref={ref}
-      className="absolute left-0 right-0 md:left-[var(--frame-gutter)] md:right-[var(--frame-gutter)] top-0 h-[22vh] -z-0 pointer-events-auto overflow-hidden bg-white dark:bg-black shadow-[0_4px_12px_rgba(2,6,23,0.04)] dark:shadow-[0_4px_12px_rgba(2,6,23,0.10)]"
-      onMouseMove={handleMouseMove}
+      className="absolute left-0 right-0 md:left-[var(--frame-gutter)] md:right-[var(--frame-gutter)] top-0 h-[var(--portfolio-banner-height,22vh)] -z-0 pointer-events-auto overflow-hidden bg-white dark:bg-black shadow-[0_4px_12px_rgba(2,6,23,0.04)] dark:shadow-[0_4px_12px_rgba(2,6,23,0.10)]"
+      onMouseMove={motion ? handleMouseMove : undefined}
       onMouseLeave={handleMouseLeave}
     >
       <div
         className="absolute inset-0 transition-transform duration-[0.3s] ease-out will-change-transform"
-        style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(1.05)` }}
+        style={{ transform: motion ? `translate(${offset.x}px, ${offset.y}px) scale(1.05)` : "scale(1.05)" }}
       >
         <Image
           src="/ChatGPT%20Image%20May%2022%2C%202026%2C%2012_40_29%20AM.jpg"
@@ -48,7 +58,7 @@ export function InteractiveBanner() {
           className="hidden object-cover object-center dark:block"
         />
       </div>
-      <BannerParticles />
+      {motion && <BannerParticles />}
       <div className="absolute inset-x-0 bottom-0 h-10 pointer-events-none z-[5] bg-gradient-to-t from-white/90 to-transparent dark:from-black/50 dark:to-transparent" />
       <div className="absolute left-0 top-0 bottom-0 w-8 pointer-events-none z-20 bg-gradient-to-r from-white/90 to-transparent dark:from-black/40 dark:to-transparent" />
       <div className="absolute right-0 top-0 bottom-0 w-8 pointer-events-none z-20 bg-gradient-to-l from-white/90 to-transparent dark:from-black/40 dark:to-transparent" />

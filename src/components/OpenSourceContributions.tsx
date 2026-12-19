@@ -163,7 +163,7 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
   return (
     <div className="w-full flex flex-col">
       <div className="py-2 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Open Source Contributions</h2>
+        <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">My contributions</h2>
 
         {/* Toggle */}
         <div className="flex items-center gap-2 relative z-20 group mr-[8px]">
@@ -287,7 +287,12 @@ export function OpenSourceContributions({ isFullPage = false }: { isFullPage?: b
             </div>
           ) : (
             <div className="flex justify-center py-4 text-center text-[13px] text-zinc-500">
-              No pull requests found. <span className="ml-1 text-zinc-400">(Add GITHUB_TOKEN in Vercel and redeploy)</span>
+              <a
+                href={`https://github.com/search?q=${encodeURIComponent(SEARCH_QUERIES[filterType])}&type=pullrequests`}
+                className="underline underline-offset-4 dark:text-zinc-300"
+              >
+                View {filterType} pull requests on GitHub ↗
+              </a>
             </div>
           )}
         </div>
