@@ -330,6 +330,11 @@ export default function Home() {
               </div>
             </SoftPillButton>
           </Link>
+          <Link href="/designer">
+            <SoftPillButton as="span" variant="secondary" className="px-3 py-1.5 !text-[12px]">
+              <span className="opacity-70 transition-opacity duration-300 group-hover:opacity-100">See my design work</span>
+            </SoftPillButton>
+          </Link>
         </div>
 
         {/* Socials */}
