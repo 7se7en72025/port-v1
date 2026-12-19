@@ -17,10 +17,7 @@ export function CurrentTime() {
   if (!time) {
     return (
       <div className="flex items-center opacity-0">
-        <div 
-          className="text-[20px] sm:text-[24px] tracking-[0.2em] text-zinc-400 dark:text-zinc-500" 
-          style={{ fontFamily: '"Doto", monospace', fontWeight: 700 }}
-        >
+        <div className="text-[20px] font-bold tracking-wider tabular-nums text-zinc-400 dark:text-zinc-500 sm:text-[24px]">
           00:00:00
         </div>
       </div>
@@ -33,10 +30,7 @@ export function CurrentTime() {
 
   return (
     <div className="flex items-center h-[24px]">
-      <div 
-        className="text-[20px] sm:text-[24px] tracking-[0.2em] text-zinc-500 dark:text-zinc-400" 
-        style={{ fontFamily: '"Doto", monospace', fontWeight: 700 }}
-      >
+      <div className="text-[20px] font-bold tracking-wider tabular-nums text-zinc-500 dark:text-zinc-400 sm:text-[24px]">
         <span>{hours}</span>
         <span className="animate-pulse">:</span>
         <span>{minutes}</span>

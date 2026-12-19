@@ -66,7 +66,7 @@
 
 .record strong {
   color: var(--ink);
-  font: 650 1.6rem/1.2 var(--font-geist-mono), monospace;
+  font: 650 1.6rem/1.2 var(--font-sans), sans-serif;
 }
 
 .record a:is(:hover, :focus-visible) strong {
@@ -108,7 +108,7 @@
 
 .reference {
   color: var(--accent);
-  font: 600 .72rem/1.45 var(--font-geist-mono), monospace;
+  font: 600 .72rem/1.45 var(--font-sans), sans-serif;
   letter-spacing: .025em;
 }
 
@@ -187,7 +187,8 @@
 .metrics dd {
   margin-top: .2rem;
   color: var(--accent);
-  font: 660 1.24rem/1.2 var(--font-geist-mono), monospace;
+  font: 660 1.24rem/1.2 var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 .workLinks {

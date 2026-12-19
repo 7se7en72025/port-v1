@@ -134,7 +134,7 @@ export function CommandMenu() {
                 {/* Outer border wrapper matching View All style */}
                 <div className="absolute -inset-[4.5px] border border-black/5 dark:border-white/5 rounded-[9px] pointer-events-none transition-colors duration-300 group-hover:border-black/10 dark:group-hover:border-white/10" />
                 
-                <div className="relative flex items-center gap-1.5 px-3 py-1 bg-zinc-50 hover:bg-zinc-100 dark:bg-[#09090b] dark:hover:bg-[#121214] text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 rounded-[5px] text-[11px] font-medium transition-all duration-300 border border-black/5 dark:border-white/5 shadow-sm shadow-black/20 dark:shadow-lg dark:shadow-black/80 font-mono">
+                <div className="relative flex items-center gap-1.5 px-3 py-1 bg-zinc-50 hover:bg-zinc-100 dark:bg-[#09090b] dark:hover:bg-[#121214] text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 rounded-[5px] text-[11px] font-medium transition-all duration-300 border border-black/5 dark:border-white/5 shadow-sm shadow-black/20 dark:shadow-lg dark:shadow-black/80">
                     <span className="leading-none mt-[0.5px]">⌘</span>
                     <span className="leading-none mt-[0.5px]">K</span>
                 </div>
@@ -161,27 +161,27 @@ export function CommandMenu() {
                         <CommandItem onSelect={() => runCommand(() => window.location.assign("/developer#experience"))} className="rounded-lg py-3 cursor-pointer">
                             <Briefcase className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Experience</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + E</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + E</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => window.location.assign(projectsHref))} className="rounded-lg py-3 cursor-pointer">
                             <Code className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>{isDesigner ? "Design case studies" : "Projects"}</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + P</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + P</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => window.location.assign(designHref))} className="rounded-lg py-3 cursor-pointer">
                             <FileText className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>{isDesigner ? "Design workflow" : "Design portfolio"}</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + G</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + G</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => window.location.assign("/developer#opensource"))} className="rounded-lg py-3 cursor-pointer">
                             <SiGithub className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Open Source</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + O</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + O</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => window.location.assign("/developer#skills"))} className="rounded-lg py-3 cursor-pointer">
                             <BookOpen className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Skills</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + S</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + S</CommandShortcut>
                         </CommandItem>
                     </CommandGroup>
 
@@ -193,7 +193,7 @@ export function CommandMenu() {
                         })} className="rounded-lg py-3 cursor-pointer">
                             <Copy className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Copy link</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + C</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + C</CommandShortcut>
                         </CommandItem>
                     </CommandGroup>
 
@@ -203,17 +203,17 @@ export function CommandMenu() {
                         <CommandItem onSelect={() => runCommand(() => setTheme("light"))} className="rounded-lg py-3 cursor-pointer">
                             <Sun className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Light mode</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + T</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + T</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => setTheme("dark"))} className="rounded-lg py-3 cursor-pointer">
                             <Moon className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Dark mode</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + D</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + D</CommandShortcut>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => setTheme("system"))} className="rounded-lg py-3 cursor-pointer">
                             <Laptop className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>System</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + Y</CommandShortcut>
+                            <CommandShortcut className="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + Y</CommandShortcut>
                         </CommandItem>
                     </CommandGroup>
                 </CommandList>
@@ -232,7 +232,7 @@ export function CommandMenu() {
                         </div>
                     </div>
                     <div className="flex items-center gap-1 text-[10px] text-zinc-500">
-                        <span className="font-mono">esc</span>
+                        <span>esc</span>
                         <span>to close</span>
                     </div>
                 </div>

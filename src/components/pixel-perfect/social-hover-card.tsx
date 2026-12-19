@@ -115,7 +115,7 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                           "text-[11.5px] mt-0.5 leading-none",
                           socialName === "Discord"
                             ? "text-zinc-400 dark:text-zinc-500 font-sans"
-                            : "text-zinc-400 dark:text-zinc-500 font-mono"
+                            : "text-zinc-400 dark:text-zinc-500"
                         )}>
                           {profile.handle}
                         </span>
@@ -241,7 +241,7 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                             </svg>
                           )}
                         </div>
-                        <span className="text-[10.5px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5 leading-none">
+                        <span className="text-[10.5px] text-zinc-400 dark:text-zinc-500 mt-0.5 leading-none">
                           {profile.handle}
                         </span>
                       </div>

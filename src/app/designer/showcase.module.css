@@ -37,7 +37,7 @@
 
 .eyebrow,
 .reelCaption {
-  font: 600 .69rem/1.4 var(--font-geist-mono), monospace;
+  font: 600 .69rem/1.4 var(--font-sans), sans-serif;
   letter-spacing: .065em;
   text-transform: uppercase;
   color: var(--muted);
