@@ -18,7 +18,7 @@ export const siteConfig = {
    * handed the form a blank address and every message silently went nowhere.
    */
   contactEmail:
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "f20241312a@pilani.bits-pilani.ac.in",
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "f20241312@pilani.bits-pilani.ac.in",
 
   /** Cal.com link revealed by the "Book an intro call" flip button. */
   calBookingUrl: "",

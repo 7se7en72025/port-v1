@@ -36,7 +36,7 @@ const SKILLS_TEXT = `C++, LLVM, Go, Kubernetes, Rust, Python,
 TypeScript, React, Next.js, PostgreSQL, Flutter, Figma`;
 
 const SOCIALS_TEXT = `GitHub  : github.com/7se7en72025
-Email   : f20241312a@pilani.bits-pilani.ac.in`;
+Email   : f20241312@pilani.bits-pilani.ac.in`;
 
 const SECRET_TEXT = `You found it. Here's a secret:
 I almost didn't put a terminal on this site.
