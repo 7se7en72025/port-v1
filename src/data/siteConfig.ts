@@ -27,7 +27,7 @@ export const siteConfig = {
     /** Downloadable PDF. Drop the file in /public and point here. */
     pdf: "/resume.pdf",
     /** Page-one preview shown on /resume. Drop the image in /public and point here. */
-    image: "/resume-preview-v2.png",
+    image: "/resume-preview-v3.png",
   },
 
   socials: {
