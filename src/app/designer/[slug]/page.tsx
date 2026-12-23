@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { PortfolioSection } from "@/components/portfolio-frame";
-import { projectsData } from "@/data/projectsData";
-import { AppReleaseLink } from "../app-release-link";
-import { designProjects, type DesignProject } from "../design-projects";
-import { OasisCaseStudy } from "../oasis-case-study";
-import { ProjectGallery } from "../project-gallery";
-import { projectMedia } from "../project-media";
-import { ProjectVisual } from "../project-visual";
-import { ScreenStory } from "../screen-story";
-import styles from "../showcase.module.css";
+import { Compare } from "@/components/compare";
+import { Out, ProjectArt } from "@/components/site";
+import { Zoom } from "@/components/zoom";
+import { designProjects, type DesignProject } from "@/data/design-projects";
+import { oasisBoards, oasisScreenGroups, oasisWorkflow } from "@/data/oasis-content";
+import { projectMedia } from "@/data/project-media";
 
-type CasePageProps = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }> };
+
+const liveSites: Record<string, string> = { "apogee-website": "https://bits-apogee.org" };
 
 export const dynamicParams = false;
 
@@ -21,97 +18,125 @@ export function generateStaticParams() {
   return designProjects.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: CasePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = designProjects.find((item) => item.slug === slug);
-  if (!project) notFound();
-
-  return {
-    title: `${project.title} | NSA Raiyyan`,
-    description: project.description,
-  };
+  return project ? { title: project.title, description: project.description } : {};
 }
 
-function StandardCaseStudy({ project }: { project: DesignProject }) {
-  const live = projectsData.find((item) => item.slug === project.slug)?.live;
-  const media = projectMedia[project.slug];
-
+function OasisStory() {
   return (
     <>
-      <header className={styles.caseIntro}>
-        <h1>{project.title}</h1>
-        <p>{project.description}</p>
-        {project.release && <AppReleaseLink release={project.release} />}
-      </header>
-
-      {media && <ProjectVisual images={media.cover} layout={media.layout} tone={project.tone} standalone />}
-
-      <div className={styles.caseBrief}>
-        <section aria-labelledby="brief-title">
-          <h2 className={styles.eyebrow} id="brief-title">What we needed</h2>
-          <p>{project.brief}</p>
-        </section>
-        <section aria-labelledby="role-title">
-          <h2 className={styles.eyebrow} id="role-title">What I worked on</h2>
-          <p>{project.role}</p>
-          <div className={styles.caseLinks}>
-            {project.figma && (
-              <a className={styles.textLink} href={project.figma} target="_blank" rel="noopener noreferrer">
-                Open Figma file <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
-            {project.brand && (
-              <a className={styles.textLink} href={project.brand} target="_blank" rel="noopener noreferrer">
-                Festival branding <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
-            {live && !project.release && (
-              <a className={styles.textLink} href={live} target="_blank" rel="noopener noreferrer">
-                {project.type === "Mobile app" ? "View on Google Play" : "Visit the website"}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </section>
+      <section className="band paper">
+        <h2>How we designed the home screen</h2>
+        <ol className="process">
+          {oasisWorkflow.map((step) => {
+            const board = oasisBoards.find((b) => b.stage === step.id);
+            return (
+              <li key={step.id} id={step.id} data-board={Boolean(board)}>
+                <div>
+                  <h3>{step.name}</h3>
+                  <p>{step.description}</p>
+                  {board && <Out href={board.figma}>Open in Figma</Out>}
+                </div>
+                {board && <Zoom image={board} sizes="(min-width: 900px) 58vw, 92vw" />}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+      <div id="final-screens">
+        {oasisScreenGroups.map((group) => (
+          <section className="band ink" key={group.title}>
+            <h2>{group.title}</h2>
+            <p>{group.description}</p>
+            <div className="notes">
+              {group.screens.map((screen) => (
+                <div key={screen.name}>
+                  <Zoom image={screen} sizes="(min-width: 900px) 24vw, 70vw" />
+                  <p>{screen.note}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
-
-      {media?.layout !== "compare" && (
-        <PortfolioSection id="screens" title="Why I chose this layout">
-          {project.screens.slice(0, 2).map((screen) => (
-            <ScreenStory key={screen.id} project={project} screen={screen} />
-          ))}
-        </PortfolioSection>
-      )}
-      {media && <ProjectGallery sections={media.sections} />}
     </>
   );
 }
 
-export default async function DesignerCasePage({ params }: CasePageProps) {
+function Story({ project }: { project: DesignProject }) {
+  const media = projectMedia[project.slug]!;
+  return (
+    <>
+      <section className="band paper">
+        <div className="pair">
+          <div><h2>What we needed</h2><p>{project.brief}</p></div>
+          <div><h2>What I worked on</h2><p>{project.role}</p></div>
+        </div>
+      </section>
+      {media.layout !== "compare" && (
+        <section className="band blush">
+          <h2>Why I chose this layout</h2>
+          {project.screens.slice(0, 2).map((screen) => (
+            <div className="reason" key={screen.id} data-tall={screen.height > screen.width}>
+              <Zoom image={screen} sizes="(min-width: 900px) 62vw, 92vw" />
+              <div><h3>{screen.decisionTitle}</h3><p>{screen.decision}</p></div>
+            </div>
+          ))}
+        </section>
+      )}
+      {media.sections.map((section) => (
+        <section className="band paper" key={section.title}>
+          <h2>{section.title}</h2>
+          {section.layout === "compare" ? (
+            <Compare before={section.images[0]} after={section.images[1]} name={section.title.toLowerCase()} />
+          ) : (
+            <div className="shots" data-layout={section.layout}>
+              {section.images.map((image) => (
+                <Zoom key={image.src} image={image} sizes={section.layout === "wide" ? "(min-width: 900px) 48vw, 92vw" : "(min-width: 900px) 24vw, 45vw"} />
+              ))}
+            </div>
+          )}
+        </section>
+      ))}
+    </>
+  );
+}
+
+export default async function CasePage({ params }: Props) {
   const { slug } = await params;
   const index = designProjects.findIndex((item) => item.slug === slug);
   const project = designProjects[index];
   if (!project) notFound();
-
-  const next = designProjects[index + 1];
+  const next = designProjects[(index + 1) % designProjects.length];
+  const oasis = slug === "oasis-app";
 
   return (
-    <div className={styles.casePage}>
-      <Link href="/designer#work" className={styles.textLink}>
-        <ArrowLeft size={16} aria-hidden="true" /> All work
+    <>
+      <header className="case-head" data-tone={project.tone}>
+        <div>
+          <Link className="link" href="/designer">All design work</Link>
+          <h1>{project.title}</h1>
+          <p>
+            {oasis
+              ? "I co-designed the app for Oasis, our cultural fest at BITS Pilani. Students used it to check event timings, order food and split bills with friends."
+              : project.description}
+          </p>
+          <div className="case-links">
+            {oasis && <a className="link" href="#final-screens">Final screens</a>}
+            {project.release && <Out href={project.release.googlePlayUrl}>{project.release.downloadCount} downloads on Google Play</Out>}
+            {liveSites[slug] && <Out href={liveSites[slug]}>Visit the website</Out>}
+            {project.figma && <Out href={project.figma}>Open Figma file</Out>}
+          </div>
+        </div>
+        <ProjectArt project={project} sizes="(min-width: 900px) 50vw, 90vw" eager />
+      </header>
+      {oasis ? <OasisStory /> : <Story project={project} />}
+      <Link className="next" href={`/designer/${next.slug}`} data-tone={next.tone}>
+        <span>Next project</span>
+        <strong>{next.title}</strong>
       </Link>
-
-      {slug === "oasis-app" ? <OasisCaseStudy release={project.release} /> : <StandardCaseStudy project={project} />}
-
-      {next && (
-        <Link className={styles.nextProject} href={"/designer/" + next.slug}>
-          <span>
-            <span className={styles.eyebrow}>Next project</span>
-            <span className={styles.nextName}>{next.title}</span>
-          </span>
-          <ArrowUpRight size={26} aria-hidden="true" />
-        </Link>
-      )}
-    </div>
+    </>
   );
 }

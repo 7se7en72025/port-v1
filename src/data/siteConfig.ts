@@ -35,7 +35,7 @@ export const siteConfig = {
     /** wa.me link — number in full international form, no "+" or spaces. */
     whatsapp: "https://wa.me/918247820120",
     twitter: "",
-    linkedin: "https://www.linkedin.com/in/abdulla-raiyyan-4b81a2312/",
+    linkedin: "https://www.linkedin.com/in/tripleseven/",
   },
 } as const;
 

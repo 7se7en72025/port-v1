@@ -2,33 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    deviceSizes: [360, 414, 640, 768, 1024, 1280],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    deviceSizes: [360, 414, 640, 768, 1024, 1280, 1920],
+    imageSizes: [96, 128, 256, 384],
     minimumCacheTTL: 2678400,
-    qualities: [60, 70, 75, 90, 100],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "static.wixstatic.com",
-        port: "",
-        pathname: "/media/**",
-        search: "",
-      },
-      {
-        protocol: "https",
-        hostname: "github.com",
-        port: "",
-        pathname: "/7se7en72025.png",
-        search: "",
-      },
-      {
-        protocol: "https",
-        hostname: "avatars.githubusercontent.com",
-        port: "",
-        pathname: "/**",
-        search: "",
-      },
-    ],
+  },
+  // Addresses from the previous version of the site.
+  async redirects() {
+    return [
+      { source: "/contact", destination: "/#contact", permanent: false },
+      { source: "/pull-requests", destination: "/developer#merged", permanent: false },
+      { source: "/projects/oasis-app", destination: "/designer/oasis-app", permanent: false },
+      { source: "/projects/apogee-app", destination: "/designer/apogee-app", permanent: false },
+      { source: "/projects/apogee-website", destination: "/designer/apogee-website", permanent: false },
+      { source: "/projects/:slug", destination: "/projects#:slug", permanent: false },
+      { source: "/blogs/:path*", destination: "/", permanent: false },
+    ];
   },
 };
 

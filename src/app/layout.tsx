@@ -1,78 +1,43 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
-import { EffectsProvider } from "@/components/EffectsProvider";
-import { NoiseOverlay } from "@/components/NoiseOverlay";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { GradientShift } from "@/components/GradientShift";
-import { PixelDissolve } from "@/components/PixelDissolve";
-import { ScrollToTop } from "@/components/ScrollToTop";
+import type { Metadata, Viewport } from "next";
+import { Dela_Gothic_One, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Footer, Nav } from "@/components/site";
 import { siteConfig } from "@/data/siteConfig";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const display = Dela_Gothic_One({ weight: "400", subsets: ["latin"], variable: "--display" });
+const text = Instrument_Sans({ subsets: ["latin"], variable: "--text" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--mono" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "I’m Raiyyan, a student at BITS Pilani. I contribute to LLVM and Kyverno and design apps for Oasis and APOGEE.";
 
 export const metadata: Metadata = {
-  title: "NSA RAIYYAN",
-  description:
-    "I’m Raiyyan, a student at BITS Pilani. I contribute to LLVM and Kyverno and design apps for Oasis and APOGEE.",
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "256x256" },
-    ],
-    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
-  },
+  metadataBase: new URL("https://portfolio-v1-mocha-three.vercel.app"),
+  title: { default: "NSA Raiyyan", template: "%s | NSA Raiyyan" },
+  description,
   openGraph: {
-    title: "NSA RAIYYAN",
-    description:
-      "I’m Raiyyan, a student at BITS Pilani. I contribute to LLVM and Kyverno and design apps for Oasis and APOGEE.",
+    title: "NSA Raiyyan",
+    description,
     type: "website",
-    locale: siteConfig.locale.replace("-", "_"),
+    locale: "en_IN",
+    images: [{ url: "/hero/oasis-scene.webp", width: 1920, height: 907 }],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#1d0c2e" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang={siteConfig.locale}
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col dark:bg-black dark:text-zinc-50 transition-colors duration-300">
-        <EffectsProvider>
-        <ScrollProgress />
-        <ScrollToTop />
-        <GradientShift />
-        <PixelDissolve />
-        <NoiseOverlay />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="page-transition">
-          {children}
-          </div>
-        </ThemeProvider>
-        </EffectsProvider>
-        <Analytics />
-        <SpeedInsights />
+    <html lang={siteConfig.locale} className={`${display.variable} ${text.variable} ${mono.variable}`}>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        {/* These scripts only exist on Vercel. */}
+        {process.env.VERCEL && <><Analytics /><SpeedInsights /></>}
       </body>
     </html>
   );
